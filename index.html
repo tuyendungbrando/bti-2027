@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BTI 2027</title>
+<!-- Biểu tượng khi thêm vào màn hình chính -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BTI 2027">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F7FAFD">
+<style>
+  html,body{margin:0;height:100%;background:#F7FAFD}
+  .cho{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    font:500 14px/1.4 -apple-system,system-ui,sans-serif;color:#6E7B91;text-align:center;padding:20px}
+  .cho img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 20px rgba(60,90,140,.18)}
+  .cho a{color:#46709F;font-weight:600}
+</style>
+</head>
+<body>
+<div class="cho"><img src="apple-touch-icon.png" alt=""><span>Đang mở app BTI 2027…</span>
+  <a id="mo" href="#">Bấm vào đây nếu app chưa tự mở</a></div>
+<script>
+/* App BTI 2027 thật chạy trên Google Apps Script (cần đăng nhập tài khoản Google).
+   Trang này chỉ mang biểu tượng để thêm vào màn hình điện thoại, rồi mở app thật.
+   Link riêng của leader: thêm ?k=<mã> vào sau link này – mã được chuyển nguyên sang app. */
+var APP = "https://script.google.com/macros/s/AKfycbyM7wdbsKcwac0KasblAJ0Kf1hI6GBcI1PwKc4Ipc7cBMsgopsawIDWmrSl0HcNqrby/exec";
+var dich = APP + (location.search || "");
+document.getElementById("mo").href = dich;
+setTimeout(function () { location.replace(dich); }, 300);
+</script>
+</body>
+</html>
