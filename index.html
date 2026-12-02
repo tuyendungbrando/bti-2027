@@ -14,24 +14,81 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F7FAFD">
 <style>
-  html,body{margin:0;height:100%;background:#F7FAFD}
-  .cho{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-    font:500 14px/1.4 -apple-system,system-ui,sans-serif;color:#6E7B91;text-align:center;padding:20px}
-  .cho img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 20px rgba(60,90,140,.18)}
-  .cho a{color:#46709F;font-weight:600}
+  html,body{margin:0;min-height:100%;background:#F7FAFD}
+  body{font:500 15px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color:#3A4559}
+  .wrap{max-width:440px;margin:0 auto;padding:32px 18px 40px;text-align:center}
+  .logo{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 20px rgba(60,90,140,.18)}
+  h1{font-size:20px;margin:14px 0 4px;color:#2C3A52}
+  .mo{color:#6E7B91;font-size:14px;margin:0 0 18px}
+  .nut{display:block;background:#E8411C;color:#fff;text-decoration:none;font-weight:700;font-size:16px;
+    padding:14px;border-radius:14px;box-shadow:0 4px 14px rgba(232,65,28,.25)}
+  .the{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(60,90,140,.08);padding:14px 16px;margin-top:18px;text-align:left}
+  .the h2{font-size:15px;margin:0 0 8px;color:#2C3A52}
+  .the ol{margin:0;padding-left:20px}
+  .the li{margin:4px 0}
+  .canh{background:#FFF6E0;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:14px;text-align:left;color:#7A5A12}
+  .an{display:none}
+  .cho{color:#6E7B91;font-size:14px;margin-top:12px}
 </style>
 </head>
 <body>
-<div class="cho"><img src="apple-touch-icon.png" alt=""><span>Đang mở app BTI 2027…</span>
-  <a id="mo" href="#">Bấm vào đây nếu app chưa tự mở</a></div>
+<div class="wrap">
+  <img class="logo" src="apple-touch-icon.png" alt="BTI 2027">
+  <h1>BTI 2027 – Quản lý TTS</h1>
+  <p class="mo">Brando Talent Internship</p>
+  <a class="nut" id="mo" href="#">Mở app BTI 2027</a>
+  <div class="cho an" id="cho">Đang mở app…</div>
+
+  <div id="huongDan">
+    <div class="canh an" id="canhBao">⚠ Trình duyệt này có thể không hỗ trợ thêm vào màn hình chính. Hãy copy link trang này và mở bằng <b>Safari</b> (iPhone) hoặc <b>Chrome</b> (Android).</div>
+    <div class="the" id="hdIos">
+      <h2>📱 iPhone – thêm vào màn hình chính</h2>
+      <ol>
+        <li>Mở trang này bằng <b>Safari</b>.</li>
+        <li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên ↑) ở dưới màn hình.</li>
+        <li>Kéo xuống, chọn <b>Thêm vào MH chính</b> → <b>Thêm</b>.</li>
+      </ol>
+    </div>
+    <div class="the" id="hdAnd">
+      <h2>🤖 Android – thêm vào màn hình chính</h2>
+      <ol>
+        <li>Mở trang này bằng <b>Chrome</b>.</li>
+        <li>Bấm dấu <b>⋮</b> ở góc trên bên phải.</li>
+        <li>Chọn <b>Thêm vào màn hình chính</b> (hoặc <b>Cài đặt ứng dụng</b>) → <b>Thêm</b>.</li>
+      </ol>
+    </div>
+    <p class="mo" style="margin-top:16px">Sau đó chỉ cần chạm biểu tượng <b>BTI 2027</b> là vào thẳng app.<br>Lần đầu cần đăng nhập tài khoản Google đã được cấp quyền.</p>
+  </div>
+</div>
 <script>
 /* App BTI 2027 thật chạy trên Google Apps Script (cần đăng nhập tài khoản Google).
-   Trang này chỉ mang biểu tượng để thêm vào màn hình điện thoại, rồi mở app thật.
-   Link riêng của leader: thêm ?k=<mã> vào sau link này – mã được chuyển nguyên sang app. */
+   - Mở bằng trình duyệt: ĐỨNG LẠI ở trang này (để kịp "Thêm vào màn hình chính"), có nút mở app + hướng dẫn.
+   - Mở từ biểu tượng trên màn hình chính (chế độ app): chuyển thẳng vào app.
+   Link riêng (leader / quản trị): thêm ?k=<mã> – mã được giữ lại cho cả lần mở từ màn hình chính. */
 var APP = "https://script.google.com/macros/s/AKfycbyM7wdbsKcwac0KasblAJ0Kf1hI6GBcI1PwKc4Ipc7cBMsgopsawIDWmrSl0HcNqrby/exec";
-var dich = APP + (location.search || "");
+var q = location.search || "";
+try {
+  if (/[?&]k=/.test(q)) localStorage.setItem("bti_q", q);        // nhớ mã link riêng
+  else if (!q) q = localStorage.getItem("bti_q") || "";            // Android mở từ màn hình chính không mang theo ?k=
+} catch (e) {}
+var dich = APP + q;
 document.getElementById("mo").href = dich;
-setTimeout(function () { location.replace(dich); }, 300);
+
+var ua = navigator.userAgent || "";
+var laIos = /iPhone|iPad|iPod/i.test(ua), laAnd = /Android/i.test(ua);
+var cheDoApp = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+// trình duyệt trong app chat / trình duyệt lạ (QQ, UC, Zalo, Facebook…) thường không có "Thêm vào màn hình chính"
+var trinhLa = /QQBrowser|MQQBrowser|UCBrowser|Zalo|FBAN|FBAV|Instagram|Messenger|Line\//i.test(ua) || (laIos && /CriOS|FxiOS|EdgiOS/i.test(ua));
+
+if (cheDoApp) {
+  document.getElementById("huongDan").className = "an";
+  document.getElementById("cho").className = "cho";
+  location.replace(dich);
+} else {
+  if (laIos) document.getElementById("hdAnd").className = "the an";
+  if (laAnd) document.getElementById("hdIos").className = "the an";
+  if (trinhLa) document.getElementById("canhBao").className = "canh";
+}
 </script>
 </body>
 </html>
